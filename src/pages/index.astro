@@ -2,7 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Eyebrow from '../components/Eyebrow.astro';
 import Rule from '../components/Rule.astro';
-import MonoNum from '../components/MonoNum.astro';
+import DataLabel from '../components/DataLabel.astro';
+import Circuit from '../components/Circuit.astro';
 import BookCover from '../components/BookCover.astro';
 import AwardBadge from '../components/AwardBadge.astro';
 import { schemaHomepage } from '../lib/schema';
@@ -19,27 +20,28 @@ const schema = schemaHomepage();
   googleSiteVerification="hwr6lE0gQJQcbjV6M5KvjtdvUlHxLd0U2WlbeHq1UEY"
 >
   <!-- COVER-LED HERO -->
-  <section class="hero hero-cover" style="padding: 80px 0; display: grid; grid-template-columns: 5fr 7fr; gap: 80px; align-items: center;">
-    <div>
-      <BookCover />
+  <section class="split book-hero">
+    <div class="hero-art">
+      <Circuit />
+      <BookCover loading="eager" />
     </div>
     <div>
-      <Eyebrow vermillion>The new book by Francesco Federico</Eyebrow>
-      <h1 style="font-size: 72px; line-height: 1.02; font-weight: 700; color: var(--ff-slate-blue); margin: 24px 0 0; letter-spacing: -0.025em; text-wrap: balance; font-family: var(--font-serif);">
-        The <span style="color: var(--ff-vermillion);">Agentic</span><br />CMO.
+      <Eyebrow>The new book by Francesco Federico</Eyebrow>
+      <h1>
+        The <span class="accent">Agentic</span><br />CMO.
       </h1>
-      <p style="font-family: var(--font-serif); font-size: 24px; font-style: italic; line-height: 1.4; color: var(--ff-slate-blue); margin: 32px 0 0; max-width: 520px;">
+      <p>
         {BOOK.thesis}
       </p>
-      <p style="font-size: 15px; color: var(--ff-slate-blue); margin: 20px 0 0; max-width: 480px; line-height: 1.6; font-weight: 600;">
+      <p>
         First published {BOOK.pubDateOriginal}, before the term entered common use.
       </p>
-      <p style="font-size: 15px; color: var(--fg-muted); margin: 8px 0 0; max-width: 480px; line-height: 1.6;">
+      <p>
         Second edition, {BOOK.pubDate}.
       </p>
-      <div style="margin-top: 32px; display: flex; gap: 16px; flex-wrap: wrap;">
-        <a href={BOOK.buyUrl} target="_blank" rel="noopener" class="btn btn--accent btn--lg">Buy the book →</a>
-        <a href="/cited/" class="btn btn--secondary btn--lg">Get Cited. (free)</a>
+      <div class="actions">
+        <a href={BOOK.buyUrl} target="_blank" rel="noopener" class="btn btn--primary">Buy the book →</a>
+        <a href="/cited/" class="btn btn--ink">Get Cited. (free)</a>
       </div>
     </div>
   </section>
@@ -47,22 +49,22 @@ const schema = schemaHomepage();
   <Rule strong />
 
   <!-- WHAT'S INSIDE -->
-  <section class="grid-4-8" style="padding: 96px 0; display: grid; grid-template-columns: 4fr 8fr; gap: 80px; align-items: start;">
-    <div style="position: sticky; top: 24px;">
-      <h2 style="font-size: 40px; color: var(--ff-slate-blue); margin: 0 0 16px; line-height: 1.1; font-weight: 600; font-family: var(--font-serif);">
+  <section class="split">
+    <div>
+      <h2>
         Five anchor concepts.
       </h2>
-      <p style="font-size: 15px; color: var(--fg-muted); line-height: 1.6; margin: 8px 0 0;">
+      <p>
         Five ideas run through the book. They're how I think about a marketing function whose colleagues are now partly machine.
       </p>
     </div>
-    <ol style="list-style: none; margin: 0; padding: 0;">
-      {ANCHORS.map((a, i) => (
-        <li style={`padding: 32px 0; border-top: ${i === 0 ? '1px solid var(--border)' : 'none'}; border-bottom: 1px solid var(--border); display: grid; grid-template-columns: 60px 1fr; gap: 24px; align-items: baseline;`}>
-          <MonoNum>{a.n}</MonoNum>
+    <ol class="numbered">
+      {ANCHORS.map((a) => (
+        <li>
+          <DataLabel>{a.n}</DataLabel>
           <div>
-            <h3 style="font-size: 24px; color: var(--ff-slate-blue); margin: 0; font-family: var(--font-serif); font-weight: 600; line-height: 1.25;">{a.title}</h3>
-            <p style="margin: 8px 0 0; font-size: 15px; color: var(--fg); line-height: 1.6; max-width: 620px;">{a.body}</p>
+            <h3>{a.title}</h3>
+            <p>{a.body}</p>
           </div>
         </li>
       ))}
@@ -72,22 +74,22 @@ const schema = schemaHomepage();
   <Rule />
 
   <!-- PROMPTS CTA — make the book immediately actionable -->
-  <section class="grid-4-8" style="padding: 96px 0; display: grid; grid-template-columns: 4fr 8fr; gap: 80px; align-items: start;">
-    <div style="position: sticky; top: 24px;">
-      <Eyebrow vermillion>From thinking to doing</Eyebrow>
-      <h2 style="font-size: 40px; color: var(--ff-slate-blue); margin: 16px 0 16px; line-height: 1.1; font-weight: 600; font-family: var(--font-serif);">
+  <section class="split">
+    <div>
+      <Eyebrow>From thinking to doing</Eyebrow>
+      <h2>
         24<br />production-ready prompts.
       </h2>
     </div>
     <div>
-      <p style="font-family: var(--font-serif); font-size: 22px; line-height: 1.5; color: var(--fg); margin: 0; max-width: 660px;">
-        Each chapter ends with one or more <span style="color: var(--ff-vermillion);">Activate This</span> prompts: production-ready instructions you can copy directly into Claude or ChatGPT and run on Monday morning.
+      <p class="standfirst">
+        Each chapter ends with one or more Activate This prompts: production-ready instructions you can copy directly into Claude or ChatGPT and run on Monday morning.
       </p>
-      <p style="font-size: 15px; color: var(--fg-muted); margin: 24px 0 0; line-height: 1.6; max-width: 620px;">
-        The full set lives at <a href="/prompts/" style="color: var(--ff-vermillion-d);">/prompts</a>, free to use with or without the book. Filterable by theme and chapter, copy in one click, open straight into a fresh Claude or ChatGPT session.
+      <p>
+        The full set lives at <a href="/prompts/">/prompts</a>, free to use with or without the book. Filterable by theme and chapter, copy in one click, open straight into a fresh Claude or ChatGPT session.
       </p>
-      <div style="margin-top: 32px; display: flex; gap: 16px; flex-wrap: wrap;">
-        <a href="/prompts/" class="btn btn--accent">Read the prompts →</a>
+      <div class="actions">
+        <a href="/prompts/" class="btn">Read the prompts →</a>
       </div>
     </div>
   </section>
@@ -95,22 +97,22 @@ const schema = schemaHomepage();
   <Rule />
 
   <!-- ABOUT PREVIEW -->
-  <section class="grid-4-8" style="padding: 96px 0; display: grid; grid-template-columns: 4fr 8fr; gap: 80px; align-items: start;">
+  <section class="split">
     <div>
-      <div style="width: 100%; aspect-ratio: 4 / 5; background: var(--ff-light-gray); overflow: hidden;">
-        <img src="/assets/author.jpg" alt="Francesco Federico" width="900" height="1200" loading="lazy" decoding="async" style="width: 100%; height: 100%; display: block; object-fit: cover;" />
+      <div class="portrait">
+        <img src="/assets/author.jpg" alt="Francesco Federico" width="900" height="1200" loading="lazy" decoding="async" />
       </div>
     </div>
     <div>
       <Eyebrow>About the author</Eyebrow>
-      <h2 style="font-size: 48px; color: var(--ff-slate-blue); margin: 16px 0 0; line-height: 1.05; font-weight: 700; font-family: var(--font-serif); letter-spacing: -0.015em;">Francesco Federico.</h2>
-      <p style="font-family: var(--font-serif); font-size: 22px; line-height: 1.5; color: var(--fg); margin: 32px 0 0; max-width: 620px;">
+      <h2>Francesco Federico.</h2>
+      <p class="standfirst">
         Global Chief Marketing Officer, Author of The Agentic CMO, Cited. and the weekly newsletter Chronicles of Change.
       </p>
-      <div style="margin-top: 40px;">
+      <div class="spaced">
         <Eyebrow>Awards</Eyebrow>
       </div>
-      <div class="award-row" style="margin: 16px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 720px;">
+      <div class="award-row">
         <AwardBadge
           title="Financial Narrative 50"
           year="2025"
@@ -130,8 +132,8 @@ const schema = schemaHomepage();
           href="https://www.cmoalliance.com/cmos-to-watch-in-2026/"
         />
       </div>
-      <div style="margin-top: 40px;">
-        <a href="/about/" class="btn btn--secondary">Read the full bio →</a>
+      <div class="spaced">
+        <a href="/about/" class="btn">Read the full bio →</a>
       </div>
     </div>
   </section>
@@ -139,32 +141,28 @@ const schema = schemaHomepage();
   <Rule strong />
 
   <!-- BUY BLOCK -->
-  <section id="buy" class="grid-4-8" style="padding: 96px 0; display: grid; grid-template-columns: 4fr 8fr; gap: 80px; align-items: center;">
+  <section id="buy" class="split">
     <div>
-      <div style="max-width: 220px;">
+      <div class="small-cover">
         <BookCover />
       </div>
-      <p style="font-size: 15px; color: var(--fg-muted); margin: 24px 0 0; line-height: 1.6; max-width: 320px;">
+      <p>
         Available worldwide.
       </p>
     </div>
     <div>
-      <ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 0; border-top: 1px solid var(--border); border-left: 1px solid var(--border); border-right: 1px solid var(--border);">
+      <ul class="destinations">
         {RETAILERS.map((r) => (
-          <li style="border-bottom: 1px solid var(--border);">
+          <li>
             <a
               href={r.href}
               rel="sponsored noopener"
               target="_blank"
-              class="surface-hover-link"
-              style="display: flex; flex-direction: column; justify-content: space-between; padding: 40px 36px; min-height: 180px; color: var(--ff-charcoal); text-decoration: none; transition: background 0.2s ease;"
             >
-              <div style="display: flex; justify-content: flex-end; align-items: baseline;">
-                <span aria-hidden="true" style="font-size: 16px; color: var(--ff-vermillion);">↗</span>
-              </div>
+              <span class="retailer-arrow" aria-hidden="true">↗</span>
               <div>
-                <div style="font-family: var(--font-serif); font-size: 28px; font-weight: 700; color: var(--ff-slate-blue); margin-bottom: 6px;">{r.name}</div>
-                <div style="font-size: 14px; color: var(--fg-muted);">{r.format}</div>
+                <div class="destination-title">{r.name}</div>
+                <div class="caption">{r.format}</div>
               </div>
             </a>
           </li>
@@ -176,54 +174,37 @@ const schema = schemaHomepage();
   <Rule strong />
 
   <!-- KEEP READING (Chronicles of Change cross-sell) -->
-  <section class="grid-4-8" style="padding: 96px 0 32px; display: grid; grid-template-columns: 4fr 8fr; gap: 80px; align-items: start;">
+  <section class="split">
     <div>
-      <Eyebrow vermillion>Keep reading</Eyebrow>
-      <h2 style="font-size: 40px; color: var(--ff-slate-blue); margin: 16px 0 0; line-height: 1.1; font-weight: 600; font-family: var(--font-serif);">
+      <Eyebrow>Keep reading</Eyebrow>
+      <h2>
         Chronicles<br />of Change.
       </h2>
-      <p style="font-size: 15px; color: var(--fg-muted); margin: 24px 0 0; line-height: 1.6; max-width: 320px;">
+      <p>
         Weekly commentary on agentic marketing: what is happening, what is being deployed, and what you should do about it.
       </p>
     </div>
     <div>
-      <ul class="retailer-grid" style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; border-top: 1px solid var(--border); border-left: 1px solid var(--border);">
-        <li style="border-right: 1px solid var(--border); border-bottom: 1px solid var(--border);">
-          <a href={BOOK.newsletterSubstackUrl} rel="noopener" target="_blank" class="surface-hover-link" style="display: flex; flex-direction: column; justify-content: space-between; padding: 32px 28px; min-height: 152px; color: var(--ff-charcoal); text-decoration: none; transition: background 0.2s ease;">
-            <div style="display: flex; justify-content: space-between; align-items: baseline;">
-              <span class="eyebrow-block eyebrow-vermillion">Substack</span>
-              <span aria-hidden="true" style="font-size: 14px; color: var(--fg-muted);">↗</span>
-            </div>
+      <ul class="destinations">
+        <li>
+          <a href={BOOK.newsletterSubstackUrl} rel="noopener" target="_blank">
             <div>
-              <div style="font-family: var(--font-serif); font-size: 22px; font-weight: 600; color: var(--ff-slate-blue); margin-bottom: 6px;">Subscribe on Substack</div>
+              <span class="eyebrow">Substack</span>
+              <span aria-hidden="true">↗</span>
             </div>
+            <span class="destination-title">Subscribe on Substack</span>
           </a>
         </li>
-        <li style="border-right: 1px solid var(--border); border-bottom: 1px solid var(--border);">
-          <a href={BOOK.newsletterLinkedInUrl} rel="noopener" target="_blank" class="surface-hover-link" style="display: flex; flex-direction: column; justify-content: space-between; padding: 32px 28px; min-height: 152px; color: var(--ff-charcoal); text-decoration: none; transition: background 0.2s ease;">
-            <div style="display: flex; justify-content: space-between; align-items: baseline;">
-              <span class="eyebrow-block">LinkedIn</span>
-              <span aria-hidden="true" style="font-size: 14px; color: var(--fg-muted);">↗</span>
-            </div>
+        <li>
+          <a href={BOOK.newsletterLinkedInUrl} rel="noopener" target="_blank">
             <div>
-              <div style="font-family: var(--font-serif); font-size: 22px; font-weight: 600; color: var(--ff-slate-blue); margin-bottom: 6px;">Read on LinkedIn</div>
+              <span class="eyebrow">LinkedIn</span>
+              <span aria-hidden="true">↗</span>
             </div>
+            <span class="destination-title">Read on LinkedIn</span>
           </a>
         </li>
       </ul>
     </div>
   </section>
 </BaseLayout>
-
-<style>
-  .surface-hover-link:hover { background: var(--surface-hover); }
-  @media (max-width: 880px) {
-    .hero-cover { grid-template-columns: 1fr !important; gap: 32px !important; padding: 32px 0 48px !important; }
-    .grid-4-8 { grid-template-columns: 1fr !important; gap: 32px !important; padding: 48px 0 !important; }
-    .retailer-grid { grid-template-columns: 1fr !important; }
-    .cred-grid { grid-template-columns: 1fr !important; }
-    .award-row { grid-template-columns: 1fr !important; }
-    h1 { font-size: 48px !important; }
-    h2 { font-size: 28px !important; }
-  }
-</style>

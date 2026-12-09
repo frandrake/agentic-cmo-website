@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Eyebrow from '../components/Eyebrow.astro';
 import Rule from '../components/Rule.astro';
-import MonoNum from '../components/MonoNum.astro';
+import DataLabel from '../components/DataLabel.astro';
 import { schemaAbout } from '../lib/schema';
 import { BOOK } from '../data/book';
 
@@ -41,60 +41,60 @@ const LINKEDIN_URL = 'https://www.linkedin.com/in/federicofrancesco/';
   schema={schema}
 >
   <!-- HEADER -->
-  <section class="grid-5-7" style="padding: 64px 0 48px; display: grid; grid-template-columns: 5fr 7fr; gap: 80px; align-items: end;">
+  <section class="split page-header">
     <div>
       <Eyebrow>About the author</Eyebrow>
-      <h1 style="font-size: 72px; color: var(--ff-slate-blue); margin: 24px 0 0; line-height: 1.02; font-weight: 700; font-family: var(--font-serif); letter-spacing: -0.025em;">
+      <h1>
         Francesco<br />Federico.
       </h1>
     </div>
     <div>
-      <p style="font-family: var(--font-serif); font-size: 26px; line-height: 1.4; color: var(--ff-slate-blue); margin: 0; font-style: italic; max-width: 520px;">
+      <p>
         Global Chief Marketing Officer, S&amp;P Global. Author of {BOOK.title}. Writer of Chronicles of Change.
       </p>
     </div>
   </section>
 
-  <Rule strong margin="32px 0 0" />
+  <Rule strong />
 
   <!-- PORTRAIT + BIO -->
-  <section class="grid-4-8" style="padding: 80px 0; display: grid; grid-template-columns: 4fr 8fr; gap: 80px; align-items: start;">
+  <section class="split">
     <div>
-      <div style="width: 100%; aspect-ratio: 4 / 5; background: var(--ff-light-gray); overflow: hidden;">
-        <img src="/assets/author.jpg" alt="Francesco Federico, Global Chief Marketing Officer of S&P Global" width="900" height="1200" loading="lazy" decoding="async" style="width: 100%; height: 100%; display: block; object-fit: cover;" />
+      <div class="portrait">
+        <img src="/assets/author.jpg" alt="Francesco Federico, Global Chief Marketing Officer of S&P Global" width="900" height="1200" loading="lazy" decoding="async" />
       </div>
     </div>
     <div>
       <Eyebrow>Bio</Eyebrow>
-      <div style="margin-top: 16px; font-family: var(--font-serif); font-size: 21px; line-height: 1.55; color: var(--fg); max-width: 660px;">
-        <p style="margin: 0 0 24px;">
+      <div>
+        <p>
           It started in Milan. A six-year-old in front of an IBM PS/2, his father (an engineer) watching on, working out what the machine could do. Then longer hours alone, going further. That curiosity never left.
         </p>
-        <p style="margin: 0 0 24px;">
+        <p>
           His first company, <em>Shreppy</em>, built a semantic recommendation engine before "personalisation at scale" was a phrase anyone in marketing used. It was acquired by Telecom Italia. <em>TripShake</em>, a travel Q&amp;A platform, partnered with Booking.com, Expedia, and Mr and Mrs Smith long before anyone called it the platform economy. A consulting practice, <em>Digital Natives</em>, completed the entrepreneurial chapter.
         </p>
-        <p style="margin: 0 0 24px;">
+        <p>
           Corporate life came next, deliberately. Same problems, greater scale.
         </p>
-        <p style="margin: 0 0 24px;">
+        <p>
           At Vodafone, he launched the first <em>My Vodafone</em> self-care app and scaled it across <strong>nine European countries</strong>. At Acer, a dynamic pricing algorithm lifted online sales by <strong>35%</strong> and cut costs by <strong>10%</strong>. At JLL, he built a real estate marketplace now processing billions in transactions, then implemented conversational AI that delivered a <strong>60%</strong> conversion improvement.
         </p>
-        <p style="margin: 0 0 24px;">
+        <p>
           The through-line never changed: <em>find the constraint, apply technology, measure the result.</em>
         </p>
-        <p style="margin: 0 0 24px;">
+        <p>
           Today, Francesco is Global Chief Marketing Officer at S&amp;P Global, leading the integration of agentic AI into enterprise marketing at scale, from organisational design and governance to production multi-agent systems. He is a Fellow of the Chartered Institute of Marketing, a member of the World Economic Forum's Strategic Communicators Exchange, and sits on the editorial board of the Journal of Digital &amp; Social Media Marketing. He advises HFS Research and IDC on the future of AI-driven enterprise operations.
         </p>
-        <p style="margin: 0 0 24px;">
+        <p>
           <em>The Agentic CMO</em> is the book he couldn't find when he needed it. A senior practitioner's operating manual for building organisations where human and artificial intelligence work as a unified force, not a vendor's roadmap and not a strategic framework detached from implementation reality.
         </p>
-        <p style="margin: 0 0 24px;">
+        <p>
           For readers mapping the field, the site also provides a guide to <a href="/ai-books-for-cmos/">books about AI for CMOs</a>, a view of <a href="/cmos-writing-about-agentic-ai/">CMOs writing about agentic AI</a>, and a practitioner-led list of <a href="/ai-marketing-experts/">AI marketing experts</a>.
         </p>
-        <p style="margin: 0 0 24px;">
+        <p>
           <em>Chronicles of Change</em>, his weekly newsletter, extends that work. Written for practitioners running the marketing function. <em>Not for observers commenting on it.</em>
         </p>
-        <p style="margin: 0;">
+        <p>
           He holds a Doctorate in Law from Università Cattolica del Sacro Cuore and executive education from Harvard, IMD, and IE Business School.
         </p>
       </div>
@@ -104,34 +104,34 @@ const LINKEDIN_URL = 'https://www.linkedin.com/in/federicofrancesco/';
   <Rule />
 
   <!-- PROFESSIONAL JOURNEY -->
-  <section class="grid-4-8" style="padding: 80px 0; display: grid; grid-template-columns: 4fr 8fr; gap: 80px; align-items: start;">
-    <div style="position: sticky; top: 24px;">
-      <h2 style="font-size: 36px; color: var(--ff-slate-blue); margin: 0; line-height: 1.1; font-weight: 600; font-family: var(--font-serif);">
+  <section class="split">
+    <div>
+      <h2>
         Professional<br />Journey.
       </h2>
     </div>
     <div>
-      <div style="margin-bottom: 56px;">
-        <div style="font-size: 14px; font-weight: 600; color: var(--ff-charcoal); padding-bottom: 12px; border-bottom: 2px solid var(--ff-charcoal); letter-spacing: 0.04em;">Roles</div>
-        <ul style="list-style: none; margin: 0; padding: 0;">
+      <div class="credential-group">
+        <div class="section-mark">Roles</div>
+        <ul>
           {ROLES.map(([k, v]) => (
-            <li class="cred-row"><span>{k}</span><MonoNum>{v}</MonoNum></li>
+            <li class="cred-row"><span>{k}</span><DataLabel>{v}</DataLabel></li>
           ))}
         </ul>
       </div>
-      <div style="margin-bottom: 56px;">
-        <div style="font-size: 14px; font-weight: 600; color: var(--ff-charcoal); padding-bottom: 12px; border-bottom: 2px solid var(--ff-charcoal); letter-spacing: 0.04em;">Education</div>
-        <ul style="list-style: none; margin: 0; padding: 0;">
+      <div class="credential-group">
+        <div class="section-mark">Education</div>
+        <ul>
           {EDUCATION.map(([k, v]) => (
-            <li class="cred-row"><span>{k}</span><MonoNum>{v}</MonoNum></li>
+            <li class="cred-row"><span>{k}</span><DataLabel>{v}</DataLabel></li>
           ))}
         </ul>
       </div>
       <div>
-        <div style="font-size: 14px; font-weight: 600; color: var(--ff-charcoal); padding-bottom: 12px; border-bottom: 2px solid var(--ff-charcoal); letter-spacing: 0.04em;">Awards</div>
-        <ul style="list-style: none; margin: 0; padding: 0;">
+        <div class="section-mark">Awards</div>
+        <ul>
           {AWARDS.map(([k, v]) => (
-            <li class="cred-row"><span>{k}</span><MonoNum>{v}</MonoNum></li>
+            <li class="cred-row"><span>{k}</span><DataLabel>{v}</DataLabel></li>
           ))}
         </ul>
       </div>
@@ -141,15 +141,15 @@ const LINKEDIN_URL = 'https://www.linkedin.com/in/federicofrancesco/';
   <Rule />
 
   <!-- OTHER WORK -->
-  <section class="grid-4-8" style="padding: 80px 0; display: grid; grid-template-columns: 4fr 8fr; gap: 80px; align-items: start;">
+  <section class="split">
     <div>
-      <h2 style="font-size: 36px; color: var(--ff-slate-blue); margin: 0; line-height: 1.1; font-weight: 600; font-family: var(--font-serif);">
+      <h2>
         Where else<br />to find me.
       </h2>
     </div>
-    <ul style="list-style: none; margin: 0; padding: 0;">
-      {OTHER_WORK.map((row, i) => (
-        <li class={i === 0 ? 'other-work-row first' : 'other-work-row'}>
+    <ul>
+      {OTHER_WORK.map((row) => (
+        <li class="other-work-row">
           <a href={row.href} target="_blank" rel="noopener">
             <div>
               <div class="ow-label">{row.label}</div>
@@ -165,55 +165,17 @@ const LINKEDIN_URL = 'https://www.linkedin.com/in/federicofrancesco/';
   <Rule strong />
 
   <!-- CONNECT -->
-  <section class="grid-4-8" style="padding: 80px 0; display: grid; grid-template-columns: 4fr 8fr; gap: 80px; align-items: center;">
+  <section class="split">
     <div>
       <Eyebrow>Connect</Eyebrow>
-      <h2 style="font-size: 36px; color: var(--ff-slate-blue); margin: 16px 0 0; line-height: 1.1; font-weight: 600; font-family: var(--font-serif);">
+      <h2>
         On LinkedIn.
       </h2>
     </div>
     <div>
-      <a href={LINKEDIN_URL} target="_blank" rel="noopener" class="btn btn--accent btn--lg">
+      <a href={LINKEDIN_URL} target="_blank" rel="noopener" class="btn btn--primary">
         Connect on LinkedIn →
       </a>
     </div>
   </section>
 </BaseLayout>
-
-<style>
-  .cred-row {
-    padding: 16px 0;
-    border-bottom: 1px solid var(--border);
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 24px;
-    align-items: baseline;
-    font-size: 15px;
-    color: var(--ff-charcoal);
-  }
-  .other-work-row { border-bottom: 1px solid var(--border); }
-  .other-work-row.first { border-top: 1px solid var(--border); }
-  .other-work-row a {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 24px;
-    padding: 24px 0;
-    align-items: baseline;
-    color: var(--ff-charcoal);
-    text-decoration: none;
-  }
-  .ow-label {
-    font-family: var(--font-serif);
-    font-size: 22px;
-    font-weight: 600;
-    color: var(--ff-slate-blue);
-    line-height: 1.25;
-  }
-  .ow-meta { font-size: 14px; color: var(--fg-muted); margin-top: 6px; }
-
-  @media (max-width: 880px) {
-    .grid-4-8, .grid-5-7 { grid-template-columns: 1fr !important; gap: 32px !important; padding: 48px 0 !important; }
-    h1 { font-size: 48px !important; }
-    h2 { font-size: 28px !important; }
-  }
-</style>

@@ -17,31 +17,24 @@ const buyUrl = BOOK.buyUrl;
   canonicalUrl="https://the-agentic-cmo.com/prompts/"
   schema={schema}
 >
-  <section class="prompts-header" style="padding: 64px 0 48px; display: grid; grid-template-columns: 7fr 5fr; gap: 80px; align-items: end;">
+  <section class="split split--reverse page-header">
     <div>
-      <Eyebrow vermillion>The {PROMPTS.length} Activate This prompts</Eyebrow>
-      <h1 style="font-size: 64px; color: var(--ff-slate-blue); margin: 24px 0 0; line-height: 1.04; font-weight: 700; font-family: var(--font-serif); letter-spacing: -0.02em; text-wrap: balance;">
+      <Eyebrow>The {PROMPTS.length} Activate This prompts</Eyebrow>
+      <h1>
         Prompts<br />from the book.
       </h1>
     </div>
     <div>
-      <p style="font-size: 17px; color: var(--fg); margin: 0; line-height: 1.55; max-width: 460px;">
+      <p>
         Each chapter ends with one or more production-ready prompts. They live here so they remain useful: copy them, edit them, run them in Claude or ChatGPT.
       </p>
-      <p style="font-size: 13px; color: var(--fg-muted); margin: 20px 0 0; max-width: 460px;">
-        Free to use, with or without the book. Replace variables in <code style="color: var(--ff-vermillion);">{`{{double_braces}}`}</code> with your real use case.
+      <p class="caption">
+        Free to use, with or without the book. Replace variables in <code>{`{{double_braces}}`}</code> with your real use case.
       </p>
     </div>
   </section>
 
-  <Rule strong margin="16px 0 0" />
+  <Rule strong />
 
   <PromptList client:load prompts={PROMPTS} themes={THEMES} chapters={CHAPTER_NUMBERS} buyUrl={buyUrl} />
 </BaseLayout>
-
-<style>
-  @media (max-width: 880px) {
-    .prompts-header { grid-template-columns: 1fr !important; gap: 32px !important; }
-    h1 { font-size: 44px !important; }
-  }
-</style>

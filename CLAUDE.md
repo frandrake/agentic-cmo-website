@@ -32,14 +32,13 @@ No `astro check` / test script — `npm run build` is the only gate.
 - `src/pages/*` — routes: `index`, `about`, `cited`, `faq`, `prompts`, `privacy`, `404`.
 - `src/components/` — three React islands: `CitedForm.tsx` (PDF gate), `PromptList.tsx` (filterable
   prompts), `NewsletterInline.tsx`; the rest are presentational `.astro` (Nav, Footer, BookCover,
-  AwardBadge, Eyebrow, MonoNum, Rule, ContactRow, Logo, SchemaScript).
+  AwardBadge, Eyebrow, DataLabel, Rule, ContactRow, Logo, SchemaScript).
 - `src/data/*.ts` — content as typed data, the single source for page copy and JSON-LD: `book.ts`,
   `cited.ts`, `faq.ts`, `prompts.ts` (the 24 prompts). **Edit copy here, not inline in pages.**
 - `src/lib/schema.ts` — JSON-LD builders (Book / Person / FAQPage / CollectionPage / ProfilePage).
 - `src/styles/global.css` — **the source of truth for design tokens** (semantic tokens over a small
   raw palette); `DESIGN.md` documents their intent. Fonts self-hosted in `public/fonts/` as **WOFF2**
-  (TTF fallback, `font-display: swap`): Crimson Pro (display serif) + Inter (body); numbers/labels
-  use a **JetBrains Mono** stack (`--font-mono`).
+  with `font-display: swap`. Crimson Pro sets titles, navigation and small-cap labels. Archivo sets body text, controls and tabular data.
 
 ### The PDF gate (the one piece of server logic)
 
@@ -51,7 +50,7 @@ sending domain.
 
 ## Design & copy — read PRODUCT.md + DESIGN.md before touching UI or copy
 
-The "Milanese Futurist" system is documented in `DESIGN.md`; strategy, audience, and voice in
+The FraFed 2027 system is documented in `DESIGN.md`; strategy, audience, and voice in
 `PRODUCT.md`. UI/design work should go through the bundled **`impeccable` skill**
 (`/impeccable <command>`, `.claude/skills/impeccable/SKILL.md`) — it loads those two docs as context.
 The hard guardrails (the site must never read as "AI made that"):
@@ -59,9 +58,7 @@ The hard guardrails (the site must never read as "AI made that"):
 - **Anti-references:** no SaaS/AI-startup landing-page look — no gradient heroes, cream/sand palettes,
   pill badges, hero-metric blocks, identical icon-card grids, an uppercase eyebrow above every
   section, or `01/02/03` section numbering; no countdown timers, testimonial walls, or hard-sell CTAs.
-- **One accent, used with conviction:** vermillion `#E63946` for display/large text + primary button
-  fills only; body-size links use the darker `#C22A36` so all text clears **WCAG AA** (4.5:1).
-  Background is cool white `#F8F9FA` — **never pure white**.
+- **Colour:** follow the FraFed 2027 palette in `DESIGN.md` for paper, charcoal, red accents and accessible links.
 - **Copy:** declarative, specific, editorial. No marketing buzzwords (streamline / supercharge /
   leverage / seamless / …), **no em dashes** (nor `--`), and avoid the aphoristic "statement, then
   punchy negation" cadence. Button labels are verb+object; link text must stand alone.

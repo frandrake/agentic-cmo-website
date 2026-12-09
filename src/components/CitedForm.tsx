@@ -34,23 +34,23 @@ export default function CitedForm() {
 
   if (state === 'sent') {
     return (
-      <div role="status" aria-live="polite" style={{ border: '2px solid var(--ff-vermillion)', padding: '48px 40px', background: 'var(--bg)' }}>
-        <span className="eyebrow-block eyebrow-vermillion">Confirmed</span>
-        <h3 style={{ fontSize: 36, color: 'var(--ff-slate-blue)', margin: '16px 0 0', fontFamily: 'var(--font-serif)', fontWeight: 700, lineHeight: 1.1, letterSpacing: '-0.015em' }}>
+      <div className="confirmation" role="status" aria-live="polite">
+        <span className="eyebrow">Confirmed</span>
+        <h3>
           Check your inbox.
         </h3>
-        <p style={{ fontFamily: 'var(--font-serif)', fontSize: 20, lineHeight: 1.5, color: 'var(--fg)', margin: '24px 0 0', maxWidth: 520 }}>
-          Cited is on its way to <span style={{ color: 'var(--ff-vermillion)' }}>{email}</span>. The email comes from{' '}
-          <span className="mono" style={{ fontSize: 16 }}>cited@the-agentic-cmo.com</span>. Add it to your contacts so it doesn't end up in spam.
+        <p>
+          Cited is on its way to {email}. The email comes from{' '}
+          <span className="data-label">cited@the-agentic-cmo.com</span>. Add it to your contacts so it doesn't end up in spam.
         </p>
       </div>
     );
   }
 
   return (
-    <form onSubmit={onSubmit} style={{ border: '2px solid var(--ff-charcoal)', padding: '40px 40px 36px', background: 'var(--bg)' }}>
+    <form className="request-form" onSubmit={onSubmit}>
       {/* Honeypot. Off-screen and hidden from assistive tech and tab order; only bots fill it. */}
-      <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, overflow: 'hidden' }}>
+      <div className="visually-hidden" aria-hidden="true">
         <label>
           Website
           <input
@@ -63,105 +63,56 @@ export default function CitedForm() {
           />
         </label>
       </div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 32, paddingBottom: 16, borderBottom: '1px solid var(--border)' }}>
-        <span className="eyebrow-block">Request Cited.</span>
-        <span className="mono" style={{ fontSize: 11, color: 'var(--ff-steel-blue)', letterSpacing: '0.08em' }}>FORM № 01</span>
+      <div className="section-mark spread">
+        <span className="eyebrow">Request Cited.</span>
+        <span className="data-label">FORM № 01</span>
       </div>
 
-      <div className="form-row" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24 }}>
+      <div className="form-row">
         <FieldBlock label="Email address" required>
-          <FormInput type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="your@email.com" required name="email" autoComplete="email" />
+          <input className="cited-field" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="your@email.com" required name="email" autoComplete="email" />
         </FieldBlock>
         <FieldBlock label="Your role">
-          <FormInput type="text" value={role} onChange={(e) => setRole(e.target.value)} placeholder="Head of marketing, founder, …" name="role" autoComplete="organization-title" />
+          <input className="cited-field" type="text" value={role} onChange={(e) => setRole(e.target.value)} placeholder="Head of marketing, founder, …" name="role" autoComplete="organization-title" />
         </FieldBlock>
       </div>
 
-      <div style={{ marginTop: 32 }}>
+      <div>
         <FieldBlock label="What are you trying to solve">
-          <FormSelect value={problem} onChange={(e) => setProblem(e.target.value)} name="problem">
+          <select className="cited-field" value={problem} onChange={(e) => setProblem(e.target.value)} name="problem">
             <option>Organic traffic is declining</option>
             <option>We don't appear in AI answers</option>
             <option>Building a GEO programme from zero</option>
             <option>Educating my executive team</option>
             <option>Other / just curious</option>
-          </FormSelect>
+          </select>
         </FieldBlock>
       </div>
 
       {state === 'error' && (
-        <p role="alert" style={{ marginTop: 16, color: 'var(--ff-vermillion-d)', fontSize: 13 }}>{errorMsg}</p>
+        <p role="alert">{errorMsg}</p>
       )}
 
-      <div style={{ marginTop: 36, paddingTop: 24, borderTop: '1px solid var(--border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 24, flexWrap: 'wrap' }}>
-        <p style={{ margin: 0, fontSize: 12, color: 'var(--fg-muted)', maxWidth: 360, lineHeight: 1.5 }}>
-          I use your email only to send the manual. See <a href="/privacy/" style={{ color: 'var(--ff-vermillion-d)' }}>the privacy note</a>. No third-party sharing.
+      <div className="form-actions">
+        <p className="caption">
+          I use your email only to send the manual. See <a href="/privacy/">the privacy note</a>. No third-party sharing.
         </p>
-        <button type="submit" disabled={state === 'sending'} className="btn btn--accent btn--lg">
+        <button type="submit" disabled={state === 'sending'} className="btn btn--primary">
           {state === 'sending' ? 'Sending…' : 'Send me the manual →'}
         </button>
       </div>
-
-      <style>{`
-        .cited-field:focus-visible {
-          border-bottom-color: var(--ff-vermillion-d);
-          outline: 2px solid var(--focus-ring);
-          outline-offset: 4px;
-        }
-        @media (max-width: 720px) {
-          .form-row { grid-template-columns: 1fr !important; }
-        }
-      `}</style>
     </form>
   );
 }
 
 function FieldBlock({ label, required, children }: { label: string; required?: boolean; children: React.ReactNode }) {
   return (
-    <label style={{ display: 'block' }}>
-      <div style={{ fontSize: 11, letterSpacing: '0.08em', textTransform: 'uppercase', fontWeight: 500, color: 'var(--ff-steel-blue)', marginBottom: 10 }}>
+    <label>
+      <span className="eyebrow">
         {label}
-        {required && <span style={{ color: 'var(--ff-vermillion)' }}> *</span>}
-      </div>
+        {required && <span> *</span>}
+      </span>
       {children}
     </label>
-  );
-}
-
-function FormInput(props: React.InputHTMLAttributes<HTMLInputElement>) {
-  return (
-    <input
-      {...props}
-      className="cited-field"
-      style={{
-        fontFamily: 'var(--font-sans)', fontSize: 15, padding: '12px 0',
-        borderRadius: 0, border: 'none', borderBottom: '2px solid var(--ff-charcoal)',
-        background: 'transparent', color: 'var(--fg)', width: '100%',
-        transition: 'border-color 0.2s ease',
-      }}
-    />
-  );
-}
-
-function FormSelect({ children, ...props }: React.SelectHTMLAttributes<HTMLSelectElement> & { children: React.ReactNode }) {
-  return (
-    <select
-      {...props}
-      className="cited-field"
-      style={{
-        fontFamily: 'var(--font-sans)', fontSize: 15, padding: '12px 0',
-        borderRadius: 0, border: 'none', borderBottom: '2px solid var(--ff-charcoal)',
-        background: 'transparent', color: 'var(--fg)', width: '100%',
-        appearance: 'none',
-        backgroundImage:
-          'linear-gradient(45deg, transparent 50%, var(--ff-charcoal) 50%), linear-gradient(135deg, var(--ff-charcoal) 50%, transparent 50%)',
-        backgroundPosition: 'calc(100% - 14px) 50%, calc(100% - 8px) 50%',
-        backgroundSize: '6px 6px',
-        backgroundRepeat: 'no-repeat',
-        paddingRight: 28,
-      }}
-    >
-      {children}
-    </select>
   );
 }

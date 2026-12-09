@@ -85,7 +85,7 @@ Validates, stores in KV (`CITED_REQUESTS`), rate-limits 5 requests per IP per da
 
 ## Brand system
 
-The Milanese Futurist palette and typography are defined in `src/styles/global.css`. The system uses Slate Blue (#4A5E7C), Cool White (#F8F9FA), Charcoal (#2B2D30), and Vermillion (#E63946) as accent. Crimson Pro (display) and Inter (body) are loaded from `/fonts/` as variable fonts.
+The site uses FraFed 2027. See `DESIGN.md` for its palette, typography and layout, and `src/styles/global.css` for implementation tokens.
 
 ## Assets
 
@@ -94,4 +94,4 @@ The Milanese Futurist palette and typography are defined in `src/styles/global.c
 - `/public/assets/author.jpg`: author portrait (optimised; used by the on-page `<img>` and Person schema)
 - `/public/assets/og/`: 1200x630 Open Graph cards (`agentic-cmo`, `cited`, `author`)
 - `/public/pdfs/cited.pdf`: the manual delivered by the form
-- `/public/fonts/`: Crimson Pro and Inter variable fonts
+- `/public/fonts/`: Crimson Pro and Archivo variable fonts

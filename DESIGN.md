@@ -1,82 +1,29 @@
-# DESIGN.md
+# FraFed 2027 · The Agentic CMO
 
-> Visual system of record for the-agentic-cmo.com, generated from the codebase
-> (`src/styles/global.css`, layout, and components). Follows the Google Stitch DESIGN.md format.
-> Source of truth for tokens is `src/styles/global.css`; this file documents intent.
+The cover leads the homepage. The book’s identity appears in the regular Crimson Pro wordmark, the upright red “Agentic”, and the circuit in the left margin of the desktop hero. The header uses the book wordmark and the favicon uses the personal FF. mark.
 
-## Visual theme
+## Colour and typography
 
-**"The Milanese Futurist" — Italian design heritage meets AI precision.** Light, editorial, and
-typographic: a cool off-white page, charcoal text, slate-blue serif headlines, and a single
-vermillion accent. Hairline rules and generous vertical rhythm over cards and shadows. The mood is a
-modernist print magazine, not a software dashboard. Light mode only (no dark theme).
+| Role | Colour |
+| --- | --- |
+| Page and cover frame | Paper `#F7F6F3` and sunken paper `#EFEDE8` |
+| Headings and body | Charcoal `#2B2D30` |
+| Standfirsts and captions | Soft charcoal `#4A4C50` and muted `#5C5E63` |
+| Hairlines | `#E2E0DA` |
+| Portrait ground | Slate blue `#4A5E7C` |
+| Book accent and primary action | Red `#D42F2A` |
+| Inline links | Dark red `#B4231F`, underlined |
 
-## Color palette
+Crimson Pro sets regular-weight titles, roman standfirsts, navigation and small-cap labels. Archivo sets reading text, controls and captions. Use tabular figures for data. Both families load locally. Display type scales from 56–104px, section titles from 44–68px and large quotations from 32–48px. Standfirsts and list titles are 24px. Body text is 16px with 1.55 line spacing and a maximum measure of 68ch.
 
-Defined as semantic tokens over a small raw palette in `src/styles/global.css`.
+## Layout and imagery
 
-| Role | Token | Value | Notes |
-|------|-------|-------|-------|
-| Page background | `--bg` | `#F8F9FA` (cool white) | |
-| Inverse background | `--bg-inverse` | `#4A5E7C` (slate blue) | |
-| Sunken / hover surface | `--surface-sunken` / `--surface-hover` | `#F1F2F4` (mist) | placeholders + card hover |
-| Body text | `--fg` | `#2B2D30` (charcoal) | 13.1:1 on bg |
-| Muted text | `--fg-muted` | `#5A5C60` | 6.36:1 on bg |
-| Display / headings | `--fg-display` | `#4A5E7C` (slate blue) | 6.26:1 on bg |
-| Accent | `--fg-accent` | `#E63946` (vermillion) | display/large + button fills |
-| Secondary/label text | `--ff-steel-blue` | `#586A7E` | small eyebrows, labels, mono-nums — 5.27:1 (AA) |
-| Link / inline emphasis | `--link` | `#C22A36` (vermillion-d) | 5.42:1 (AA) for body-size text |
-| Border | `--border` / `--border-strong` | `#D8D9DA` / charcoal | |
+The content grid extends to 1280px with 48px side gutters. Two-column editorial sections use a 5:7 or 7:5 split and a 96px gap. At 880px and below, columns stack, gutters narrow to 24px and the header uses a native menu disclosure. Desktop section content sits 64px on either side of the dividing rule.
 
-**Accent discipline:** bright vermillion `#E63946` is reserved for large/display text, primary
-button fills, and `::selection` (where AA passes at ≥3:1). Body-size links and small kickers use the
-darker `#C22A36` so all text clears WCAG AA 4.5:1.
+Both books use the published cover, complete, in a square sunken-paper frame with 48px padding. Only the main book hero carries a decorative circuit outside the artwork. The author portrait sits on a slate-blue 4:5 mount with light desaturation. The three 1200 × 630 share images use the same artwork and type families.
 
-## Typography
+## Interaction
 
-- **Display / headings:** `Crimson Pro` (variable serif, 200–900), via `--font-serif`. Fallbacks:
-  Libre Baskerville, Georgia.
-- **Body / UI:** `Inter` (variable, 100–900), via `--font-sans`. Fallbacks: Lexend, system.
-- **Mono / data:** `JetBrains Mono` stack, via `--font-mono` — used for numbers, labels, `MonoNum`.
-- Pairing is on a **contrast axis** (serif display + sans body), not two lookalike sans-serifs.
-- Fonts are self-hosted and shipped as **WOFF2** (TTF fallback), `font-display: swap`; Crimson Pro
-  and Inter upright are preloaded.
+The homepage primary action is “Buy the book →”. Its companion action is charcoal. Ruled rows organise retailers, awards and references. The prompt index retains its search, chapter and theme filters, expandable text and copy actions. Forms and buttons have square corners. Use 48px action buttons, at least 44px for standalone controls, a 2px charcoal focus outline and reduced-motion support.
 
-**Type scale** (`--fs-*`): h1 48 / h2 36 / h3 24 / h4 20 / body 16 / small 14 / eyebrow 12 px.
-Hero/display headings are set larger inline (up to 72px) with tight tracking (`-0.025em`), within
-Impeccable's display ceiling. Line-height: tight 1.1 (headings), body 1.6. `text-wrap: balance` on
-headings, `pretty` on prose. Measure capped at `--measure: 68ch`.
-
-## Components
-
-- **Nav** — sticky top bar, logo + horizontal links, vermillion active/accent state; collapses to a
-  toggle + serif mobile menu under 880px.
-- **Eyebrow** — small tracked-uppercase kicker (steel-blue / charcoal / vermillion-d variants). Used
-  deliberately, not above every section.
-- **Buttons** (`.btn`) — charcoal default, `--accent` (vermillion), `--secondary`, `--ghost`; 2px
-  border, 2px radius, `--lg` / `--sm` sizes.
-- **BookCover, AwardBadge, MonoNum, Rule, ContactRow, Logo** — small presentational pieces over the
-  token system.
-- **React islands:** `CitedForm` (email → PDF gate, with `:focus-visible` rings and `aria-live`
-  status), `PromptList` (filterable prompts), `NewsletterInline`.
-
-## Layout
-
-- Centered shell `.site`: max-width `--container` 1280px, side padding 48px (24px on mobile).
-- Section rhythm via a recurring asymmetric grid: `5fr 7fr`, `4fr 8fr`, `7fr 5fr` (sticky label
-  column + content column), collapsing to a single column under 880px.
-- **Spacing** on an 8px grid: `--space-1..6` = 8 / 16 / 32 / 64 / 96 / 128px.
-- **Radii/borders:** `--radius` 2px, hairline 1px / strong 2px borders. Minimal, sharp.
-- **Z-index:** small semantic values (skip-link 100, sticky header 50, nav 50).
-
-## Motion
-
-Restrained: 0.2s/0.3s ease transitions on color/background/border; an 0.18s page-fade on `<main>`.
-No layout-property animation as a rule. A global `@media (prefers-reduced-motion: reduce)` block
-neutralizes smooth scroll, the page-fade, and transitions.
-
-## Accessibility baseline
-
-WCAG AA contrast across body and small text; skip link; `:focus-visible` outlines globally and on
-form controls; labelled inputs; `aria-live` form status; `prefers-reduced-motion` honored; print
-styles. Language `en-GB`.
+The implementation tokens and shared layout rules live in `src/styles/global.css`.

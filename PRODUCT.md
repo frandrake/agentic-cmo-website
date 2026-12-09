@@ -37,11 +37,10 @@ Functions email endpoint and KV for captures/rate-limiting.
 
 ## Brand personality
 
-Three words: **authoritative, precise, Italian-modernist.** The internal codename in the CSS is
-*"The Milanese Futurist — Italian design heritage meets AI precision."* The voice is a senior
+Three words: **authoritative, precise, Italian-modernist.** The voice is a senior
 practitioner's: declarative, specific, confident, unsentimental ("find the constraint, apply
 technology, measure the result"). Editorial, not promotional. Serif headlines carry gravitas; the
-single vermillion accent carries conviction.
+single red accent carries conviction.
 
 ## Anti-references (what this must NOT look like)
 
@@ -56,8 +55,7 @@ single vermillion accent carries conviction.
 
 1. **Typography is the brand.** A serif/sans contrast pairing and a strong scale do the heavy
    lifting; restraint over decoration.
-2. **One accent, used with conviction.** Vermillion marks the few things that matter (primary CTAs,
-   live "voice" moments), never as ambient decoration.
+2. **One accent, used with conviction.** Red marks the book wordmark, live circuit terminal and primary action.
 3. **Editorial restraint.** Generous whitespace, hairline rules, a 12-column-feeling grid. Let the
    credibility (roles, awards, results) speak plainly.
 4. **Credibility first.** Concrete proof (S&P Global, measured results, named awards) over adjectives.
