@@ -132,17 +132,14 @@ main > section, .faq-grid, .prompts-grid, .privacy-body { padding-block: var(--s
 .book-hero, .cited-hero { align-items: center; }
 .hero-art { position: relative; padding-left: 64px; }
 .circuit { position: absolute; top: 0; left: 0; color: var(--soft); }
-.cover-frame { background: var(--sunken); padding: 48px; max-width: 416px; margin-inline: auto; }
-.cover-frame img { display: block; width: 100%; height: auto; }
-.cited-hero .cover-frame { width: 100%; }
+.book-cover { display: block; width: 100%; max-width: 320px; height: auto; margin-inline: auto; }
 .book-hero h1 + p { max-width: 37ch; }
 .book-hero h1 + p + p { margin-top: 32px; }
 .book-hero h1 + p ~ p { font-size: 14px; color: var(--muted); }
 .book-hero h1 + p + p + p { margin-top: 8px; }
-.small-cover { max-width: 256px; }
+.small-cover { max-width: 160px; }
 .small-cover + p { margin-top: 16px; font-size: 14px; }
-.portrait { aspect-ratio: 4/5; background: var(--slate); padding: 16px; max-width: 480px; }
-.portrait img { display: block; width: 100%; height: 100%; object-fit: contain; filter: saturate(.8); }
+.portrait { display: block; width: 100%; max-width: 448px; height: auto; filter: saturate(.8); }
 .numbered, .questions, .related, .destinations, .award-row { border-top: 1px solid var(--charcoal); }
 .numbered li, .questions > div, .related li, .destinations li, .other-work-row, .award, .cred-row {
   border-bottom: 1px solid var(--hairline);
@@ -212,7 +209,7 @@ input::placeholder { color: var(--muted); opacity: 1; }
   .desktop-nav, .circuit { display: none; }
   .mobile-menu { display: block; }
   .hero-art { padding-left: 0; }
-  .cover-frame { max-width: 320px; }
+  .book-cover { max-width: 224px; }
   .faq-grid aside { position: static; max-height: none; }
   .footer-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 32px; }
   .prompt-row-btn { grid-template-columns: auto 1fr 24px; gap: 8px 16px; }

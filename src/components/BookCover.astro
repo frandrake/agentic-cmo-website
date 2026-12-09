@@ -6,6 +6,4 @@ interface Props {
 }
 const { src = '/assets/book-cover.png', alt = 'The Agentic CMO book cover', loading = 'lazy' } = Astro.props;
 ---
-<div class="cover-frame">
-  <img {src} {alt} {loading} width="1410" height="2250" decoding={loading === 'eager' ? 'auto' : 'async'} />
-</div>
+<img class="book-cover" {src} {alt} {loading} width="1410" height="2250" decoding={loading === 'eager' ? 'auto' : 'async'} />

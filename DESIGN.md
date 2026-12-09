@@ -6,11 +6,10 @@ The cover leads the homepage. The book’s identity appears in the regular Crims
 
 | Role | Colour |
 | --- | --- |
-| Page and cover frame | Paper `#F7F6F3` and sunken paper `#EFEDE8` |
+| Page and prompt text background | Paper `#F7F6F3` and sunken paper `#EFEDE8` |
 | Headings and body | Charcoal `#2B2D30` |
 | Standfirsts and captions | Soft charcoal `#4A4C50` and muted `#5C5E63` |
 | Hairlines | `#E2E0DA` |
-| Portrait ground | Slate blue `#4A5E7C` |
 | Book accent and primary action | Red `#D42F2A` |
 | Inline links | Dark red `#B4231F`, underlined |
 
@@ -20,7 +19,7 @@ Crimson Pro sets regular-weight titles, roman standfirsts, navigation and small-
 
 The content grid extends to 1280px with 48px side gutters. Two-column editorial sections use a 5:7 or 7:5 split and a 96px gap. At 880px and below, columns stack, gutters narrow to 24px and the header uses a native menu disclosure. Desktop section content sits 64px on either side of the dividing rule.
 
-Both books use the published cover, complete, in a square sunken-paper frame with 48px padding. Only the main book hero carries a decorative circuit outside the artwork. The author portrait sits on a slate-blue 4:5 mount with light desaturation. The three 1200 × 630 share images use the same artwork and type families.
+Show the published covers and the lightly desaturated author portrait directly on the page at their natural proportions. Only the main book hero carries a decorative circuit outside the artwork. Apply the same frameless treatment to the three 1200 × 630 share images.
 
 ## Interaction
 
