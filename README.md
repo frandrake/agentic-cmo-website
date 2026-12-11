@@ -68,7 +68,7 @@ Validates, stores in KV (`CITED_REQUESTS`), rate-limits 5 requests per IP per da
 ## Editing content
 
 - **Book metadata**: `src/data/book.ts`
-- **24 prompts**: `src/data/prompts.ts` (extracted from the Agentic CMO manuscript; the `body` is a placeholder — replace per-prompt as you finalise)
+- **24 prompts**: `src/data/prompts.ts` (from Appendix C of the EPUB, with IDs matching the book’s QR links)
 - **Cited chapters**: `src/data/cited.ts`
 - **FAQ**: `src/data/faq.ts`
 - **Privacy policy**: `src/pages/privacy.astro`

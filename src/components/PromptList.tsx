@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { Prompt } from '../data/prompts';
 
 interface Props {
@@ -12,7 +12,27 @@ export default function PromptList({ prompts, themes, chapters, buyUrl }: Props)
   const [theme, setTheme] = useState<string>('All');
   const [chapter, setChapter] = useState<string>('All');
   const [query, setQuery] = useState('');
-  const [openId, setOpenId] = useState<string | null>(null);
+  const [openPrompt, setOpenPrompt] = useState<{ id: string; fromHash: boolean } | null>(null);
+
+  useEffect(() => {
+    const openLinkedPrompt = () => {
+      const id = window.location.hash.slice(1);
+      if (!prompts.some((prompt) => prompt.id === id)) return;
+
+      setTheme('All');
+      setChapter('All');
+      setQuery('');
+      setOpenPrompt({ id, fromHash: true });
+    };
+
+    openLinkedPrompt();
+    window.addEventListener('hashchange', openLinkedPrompt);
+    return () => window.removeEventListener('hashchange', openLinkedPrompt);
+  }, [prompts]);
+
+  useEffect(() => {
+    if (openPrompt?.fromHash) document.getElementById(openPrompt.id)?.scrollIntoView();
+  }, [openPrompt]);
 
   const filtered = useMemo(() => {
     return prompts.filter((p) => {
@@ -67,7 +87,12 @@ export default function PromptList({ prompts, themes, chapters, buyUrl }: Props)
         ) : (
           <ul className="prompt-index">
             {filtered.map((p) => (
-              <PromptRow key={p.id} prompt={p} open={openId === p.id} onToggle={() => setOpenId(openId === p.id ? null : p.id)} />
+              <PromptRow
+                key={p.id}
+                prompt={p}
+                open={openPrompt?.id === p.id}
+                onToggle={() => setOpenPrompt((current) => current?.id === p.id ? null : { id: p.id, fromHash: false })}
+              />
             ))}
           </ul>
         )}
@@ -109,7 +134,7 @@ function FilterList({ items, active, onChange }: { items: string[]; active: stri
 
 function PromptRow({ prompt, open, onToggle }: { prompt: Prompt; open: boolean; onToggle: () => void }) {
   return (
-    <li>
+    <li id={prompt.id}>
       <button
         type="button"
         className="prompt-row-btn"
